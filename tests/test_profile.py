@@ -91,6 +91,12 @@ def test_example_profile_enables_a_credential_free_source() -> None:
     )
 
 
+def test_example_profile_includes_hnrss_who_is_hiring_feed() -> None:
+    """The documented HN job feed remains enabled for a fresh profile."""
+    feeds = load_profile(EXAMPLE_PROFILE)["sources"]["feeds"]
+    assert {"name": "hnrss", "url": "https://hnrss.org/whoishiring/jobs"} in feeds
+
+
 def test_minimal_profile_loads(tmp_path: Path) -> None:
     """A minimal valid profile (only required fields) loads successfully."""
     p = _write(tmp_path, _minimal())
