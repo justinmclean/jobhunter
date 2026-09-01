@@ -97,7 +97,6 @@ sources:                            # unified source activation — a source abs
   feeds:                            # any public RSS/Atom job feed
     - { name: "weworkremotely", url: "https://weworkremotely.com/remote-jobs.rss",
         company_from_title: true, region_location: true }
-    - { name: "hnrss", url: "https://hnrss.org/whoishiring/jobs" }
                                     #   Optional per-feed parsing flags (both default off):
                                     #   company_from_title (feed packs "Company: Title" into
                                     #   one element) and region_location (scope lives in
