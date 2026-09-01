@@ -61,6 +61,14 @@ specs win.
       source to the source list.
 - [ ] SPDX Apache-2.0 headers on new files.
 
+## Hacker News Who Is Hiring RSS
+
+`https://hnrss.org/whoishiring/jobs` is a feed of Hacker News comments, not
+structured job listings. Its entries commonly have no company and titles of
+the form `New comment by X in "Ask HN: Who is hiring? (...)"`. Configure it
+explicitly if that trade-off is useful; it is not enabled in the example
+profile.
+
 ## Testing against the live source
 
 `jobhunter probe URL_OR_SLUG` detects which ATS a careers page uses;
