@@ -294,10 +294,6 @@ class TestReplayCorrectness:
                 posted_at="2026-07-20",
             ),
         ]
-        # The second listing has no seniority in the title that would be filtered,
-        # but the profile requires ic.min=mid. "Junior" → ic.junior → DROPS.
-        # Only the "Senior Python Engineer" should survive.
-
         snap_path = tmp_path / "run.raw.json"
         run_at = "2026-07-25T10:00:00+00:00"
         write_snapshot(snap_path, run_at, BASE_PROFILE, listings)
@@ -312,12 +308,13 @@ class TestReplayCorrectness:
         )
         shortlist, _ = rank_run(scored, profile)
 
-        # Scores must match a direct pipeline run on the same listings.
+        # Compare both runs on the snapshot date so the fixtures age identically.
         adapter = _FixtureAdapter(listings)
-        direct_shortlist, _ = pipeline_run(BASE_PROFILE, [adapter])
+        direct_shortlist, _ = pipeline_run(BASE_PROFILE, [adapter], today=run_date)
 
         replay_ids = {r.listing.id for r in shortlist}
         direct_ids = {r.listing.id for r in direct_shortlist}
+        assert direct_ids, "The comparison needs a non-empty shortlist"
         assert replay_ids == direct_ids
 
     def test_replay_scores_match_original(self, tmp_path: Path):
