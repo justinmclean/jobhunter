@@ -9,6 +9,7 @@ See: specs/02-functional-spec.md §Stage 1–2
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -21,6 +22,8 @@ from jobhunter.adapters.rss import (
     parse_feed_xml,
 )
 from jobhunter.model import JobListing
+
+_FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 # ---------------------------------------------------------------------------
 # Fixture XML payloads
@@ -520,6 +523,22 @@ class TestFeedAdapterNormalize:
         adapter = FeedAdapter([])
         result = adapter.normalize(_RSS2_RAW_ITEM)
         assert result.company == ""
+
+    def test_hnrss_comment_keeps_comment_title_and_unknown_company(self):
+        """A recorded Who Is Hiring item is an HN comment, not a job listing."""
+        adapter = FeedAdapter(
+            [{"name": "hnrss", "url": "https://hnrss.org/whoishiring/jobs"}]
+        )
+        xml = (_FIXTURES_DIR / "hnrss_who_is_hiring.xml").read_text(encoding="utf-8")
+
+        with _mock_fetch(xml):
+            item = adapter.search("", "", 50)[0]
+
+        listing = adapter.normalize(item)
+        assert listing.company == ""
+        assert listing.title == (
+            'New comment by andres_comity in "Ask HN: Who is hiring? (September 2026)"'
+        )
 
 
 # ---------------------------------------------------------------------------
